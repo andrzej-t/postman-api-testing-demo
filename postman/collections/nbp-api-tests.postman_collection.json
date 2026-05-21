@@ -1,0 +1,2687 @@
+{
+  "info": {
+    "_postman_id": "ff0f4e00-3166-491f-ac77-17ecd9230774",
+    "name": "NBP API Testing Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "15865319"
+  },
+  "item": [
+    {
+      "name": "00_Configuration",
+      "item": [
+        {
+          "name": "GET_API_Base_Health_Check_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is not empty\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.length).to.be.greaterThan(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/tables/A/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "tables",
+                "A",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Environment_Variables_Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"baseUrl is defined\", function () {\r",
+                  "    pm.expect(pm.environment.get(\"baseUrl\")).to.not.be.undefined;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"baseUrl is not empty\", function () {\r",
+                  "    pm.expect(pm.environment.get(\"baseUrl\")).to.not.eql(\"\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "01_Smoke_Tests",
+      "item": [
+        {
+          "name": "GET_USD_Rate_Smoke_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Currency code is USD\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.code).to.eql(\"USD\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Rates array exists\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.rates).to.be.an(\"array\").that.is.not.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Mid rate is valid number\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.rates[0].mid).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_EUR_Rate_Smoke_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Currency is EUR\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.code).to.eql(\"EUR\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Rates exist\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Mid rate is positive\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.rates[0].mid).to.be.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/eur/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "eur",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Tables_A_Smoke_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is JSON array\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"At least one table exists\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.length).to.be.greaterThan(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Rates array exists\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json[0]).to.have.property(\"rates\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/tables/A/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "tables",
+                "A",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Gold_Prices_Smoke_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is JSON array\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json).to.be.an(\"array\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is not empty\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.length).to.be.greaterThan(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Price field exists\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json[0]).to.have.property(\"cena\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cenyzlota/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cenyzlota",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Response_Time_Baseline_200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is acceptable (<1000ms)\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is valid JSON\", function () {\r",
+                  "    pm.response.to.be.json;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/eur/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "eur",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02_Current_Exchange_Rates",
+      "item": [
+        {
+          "name": "02.1_Positive",
+          "item": [
+            {
+              "name": "GET_USD_Rate_Valid_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is USD\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"USD\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates array is not empty\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Mid rate is positive number\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].mid).to.be.a(\"number\").and.to.be.above(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_EUR_Rate_Valid_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is EUR\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"EUR\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates array is not empty\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Mid rate is positive number\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].mid).to.be.a(\"number\").and.to.be.above(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/eur/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "eur",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_GBP_Rate_Valid_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is GBP\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"GBP\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates array is not empty\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Mid rate is positive number\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].mid).to.be.a(\"number\").and.to.be.above(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/gbp/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "gbp",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_CHF_Rate_Valid_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is CHF\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"CHF\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates array is not empty\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Mid rate is positive number\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].mid).to.be.a(\"number\").and.to.be.above(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/chf/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "chf",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Multiple_Currency_Structure_Validation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response has correct top-level structure\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    pm.expect(json).to.have.all.keys(\"table\", \"currency\", \"code\", \"rates\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates object structure is valid\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    const rate = json.rates[0];\r",
+                      "\r",
+                      "    pm.expect(rate).to.have.property(\"no\");\r",
+                      "    pm.expect(rate).to.have.property(\"effectiveDate\");\r",
+                      "    pm.expect(rate).to.have.property(\"mid\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data types are correct\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    pm.expect(json.code).to.be.a(\"string\");\r",
+                      "    pm.expect(json.currency).to.be.a(\"string\");\r",
+                      "    pm.expect(json.rates[0].mid).to.be.a(\"number\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "02.2_Negative",
+          "item": [
+            {
+              "name": "GET_PLN_Rate_Expected_404_BaseCurrency",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response contains no data message\", function () {\r",
+                      "    const text = pm.response.text();\r",
+                      "    pm.expect(text.toLowerCase()).to.include(\"brak danych\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/pln/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "pln",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Nonexistent_Currency_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Error response is returned\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.be.a(\"string\").that.is.not.empty;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/abc/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "abc",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Empty_Currency_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Empty path handled properly\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.exist;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a//",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Special_Characters_Currency_400_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400 or 404\", function () {\r",
+                      "    pm.expect([400, 404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"API handles malformed input safely\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.be.a(\"string\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/%40%23%24/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "%40%23%24",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Numeric_Currency_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Numeric currency is rejected\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.be.a(\"string\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/123/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "123",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"Response is not HTML error page\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03_Historical_Exchange_Rates",
+      "item": [
+        {
+          "name": "03.1_Positive",
+          "item": [
+            {
+              "name": "GET_USD_Historical_Single_Date_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is USD\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"USD\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Returned date matches request\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].effectiveDate).to.eql(\"2024-01-15\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Mid exchange rate is positive\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].mid).to.be.above(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-01-15",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-01-15"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_EUR_Historical_Single_Date_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is EUR\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"EUR\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Single historical rate returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.eql(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Date is correct\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].effectiveDate).to.eql(\"2024-02-01\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/eur/2024-02-01",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "eur",
+                    "2024-02-01"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_USD_Historical_Date_Range_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Multiple rates are returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates contain valid dates\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.rates.forEach(rate => {\r",
+                      "        pm.expect(rate).to.have.property(\"effectiveDate\");\r",
+                      "    });\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"All mid values are positive\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.rates.forEach(rate => {\r",
+                      "        pm.expect(rate.mid).to.be.above(0);\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-01-01/2024-01-10/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-01-01",
+                    "2024-01-10",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_GBP_Last_10_Rates_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Exactly 10 rates returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.eql(10);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Currency code is GBP\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"GBP\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"All rates contain mid values\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.rates.forEach(rate => {\r",
+                      "        pm.expect(rate).to.have.property(\"mid\");\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/gbp/last/10/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "gbp",
+                    "last",
+                    "10",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_CHF_Historical_Valid_Period_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"CHF currency returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.code).to.eql(\"CHF\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates array is not empty\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Each rate contains effectiveDate and mid\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.rates.forEach(rate => {\r",
+                      "        pm.expect(rate).to.have.property(\"effectiveDate\");\r",
+                      "        pm.expect(rate).to.have.property(\"mid\");\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/chf/2024-03-01/2024-03-15/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "chf",
+                    "2024-03-01",
+                    "2024-03-15",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Response_Structure_Validation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Top-level response structure is valid\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    pm.expect(json).to.have.all.keys(\r",
+                      "        \"table\",\r",
+                      "        \"currency\",\r",
+                      "        \"code\",\r",
+                      "        \"rates\"\r",
+                      "    );\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates objects contain required fields\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.rates.forEach(rate => {\r",
+                      "        pm.expect(rate).to.have.property(\"no\");\r",
+                      "        pm.expect(rate).to.have.property(\"effectiveDate\");\r",
+                      "        pm.expect(rate).to.have.property(\"mid\");\r",
+                      "    });\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Data types are correct\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    pm.expect(json.code).to.be.a(\"string\");\r",
+                      "\r",
+                      "    json.rates.forEach(rate => {\r",
+                      "        pm.expect(rate.mid).to.be.a(\"number\");\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/last/5/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "last",
+                    "5",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "03.2_Negative",
+          "item": [
+            {
+              "name": "GET_Historical_Reversed_Date_Range_400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Error response is returned\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response is not HTML\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-04-01/2024-01-01/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-04-01",
+                    "2024-01-01",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Invalid_Date_Format_400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400 or 404\", function () {\r",
+                      "    pm.expect([400,404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"API rejects invalid date format\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024.01.15/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024.01.15",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Impossible_Date_400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400 or 404\", function () {\r",
+                      "    pm.expect([400,404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Impossible date is rejected\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-02-30/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-02-30",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Invalid_Month_400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code indicates invalid request\", function () {\r",
+                      "    pm.expect([400,404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Invalid month is rejected\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.exist;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-13-15/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-13-15",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Invalid_Day_400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code indicates invalid request\", function () {\r",
+                      "    pm.expect([400,404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Invalid day is rejected\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-01-32/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-01-32",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Invalid_Currency_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Invalid currency is rejected\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.be.empty;\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/xyz/2024-01-15/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "xyz",
+                    "2024-01-15",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Future_Date_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 400\", function () {\r",
+                      "    pm.response.to.have.status(400);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Future date is rejected\", function () {\r",
+                      "    const text = pm.response.text().toLowerCase();\r",
+                      "    pm.expect(text).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2035-01-01/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2035-01-01",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"Response is not HTML error page\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03.3_Boundary",
+          "item": [
+            {
+              "name": "GET_Historical_Max_Allowed_Range_93_Days_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Rates array is returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.greaterThan(0);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Returned range does not exceed 93 days\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.be.at.most(93);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-01-01/2024-04-02/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-01-01",
+                    "2024-04-02",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Single_Day_Range_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Exactly one rate returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.eql(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Returned date matches requested date\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].effectiveDate).to.eql(\"2024-01-15\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-01-15/2024-01-15/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-01-15",
+                    "2024-01-15",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Leap_Year_Date_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Leap-year date is handled correctly\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].effectiveDate).to.eql(\"2024-02-29\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Exchange rate is positive\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0].mid).to.be.above(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-02-29/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-02-29",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Last_1_Rate_Boundary_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Exactly one rate returned\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates.length).to.eql(1);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Returned object contains effectiveDate\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.rates[0]).to.have.property(\"effectiveDate\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/last/1/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "last",
+                    "1",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_End_Of_Year_Date_Boundary",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200 or 404\", function () {\r",
+                      "    pm.expect([200, 404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"API handles end-of-year boundary safely\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2023-12-31/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2023-12-31",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Historical_Beginning_Of_Year_Date_Boundary",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200 or 404\", function () {\r",
+                      "    pm.expect([200, 404]).to.include(pm.response.code);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"API handles beginning-of-year boundary safely\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exchangerates/rates/a/usd/2024-01-01/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exchangerates",
+                    "rates",
+                    "a",
+                    "usd",
+                    "2024-01-01",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04_Gold_Prices",
+      "item": [
+        {
+          "name": "04.1_Positive",
+          "item": [
+            {
+              "name": "GET_Gold_Prices_All_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response is JSON array\", function () {\r",
+                      "    pm.expect(pm.response.json()).to.be.an(\"array\");\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response is not empty\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json.length).to.be.greaterThan(0);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Gold_Prices_Structure_Validation_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Each item has required fields\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.forEach(item => {\r",
+                      "        pm.expect(item).to.have.property(\"data\");\r",
+                      "        pm.expect(item).to.have.property(\"cena\");\r",
+                      "    });\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Date format is valid\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.forEach(item => {\r",
+                      "        pm.expect(item.data).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Gold_Prices_Value_Validation_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Gold price is a positive number\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "\r",
+                      "    json.forEach(item => {\r",
+                      "        pm.expect(item.cena).to.be.a(\"number\");\r",
+                      "        pm.expect(item.cena).to.be.above(0);\r",
+                      "    });\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Gold_Prices_Response_Time_200",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Response time is acceptable (<1000ms)\", function () {\r",
+                      "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "04.2_Negative",
+          "item": [
+            {
+              "name": "GOLD_Prices_Invalid_Method_Rejects_Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response is not HTML\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Gold_Prices_Invalid_Endpoint_404",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 404\", function () {\r",
+                      "    pm.response.to.have.status(404);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Response is not HTML\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/invalid",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    "invalid"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET_Gold_Prices_Wrong_Query_Params_200_or_ignored",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Query params are ignored safely\", function () {\r",
+                      "    const json = pm.response.json();\r",
+                      "    pm.expect(json).to.be.an(\"array\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/cenyzlota/?test=123",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cenyzlota",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "test",
+                      "value": "123"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"Response is not HTML error page\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05_Data_Validation",
+      "item": [
+        {
+          "name": "GET_USD_Rate_Is_Positive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"USD exchange rate is positive\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.rates[0].mid).to.be.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Currency_Code_Matches_Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Returned currency code matches request\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "    pm.expect(json.code).to.eql(\"EUR\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/eur/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "eur",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Rates_Are_Sorted_By_Date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Rates are sorted chronologically\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "\r",
+                  "    const dates = json.rates.map(r => r.effectiveDate);\r",
+                  "    const sorted = [...dates].sort();\r",
+                  "\r",
+                  "    pm.expect(dates).to.eql(sorted);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/last/10/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                "last",
+                "10",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Historical_Dates_Are_Unique",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Historical dates are unique\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "\r",
+                  "    const dates = json.rates.map(r => r.effectiveDate);\r",
+                  "    const uniqueDates = [...new Set(dates)];\r",
+                  "\r",
+                  "    pm.expect(uniqueDates.length).to.eql(dates.length);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/last/20/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                "last",
+                "20",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Gold_Prices_Are_Positive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"All gold prices are positive\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "\r",
+                  "    json.forEach(item => {\r",
+                  "        pm.expect(item.cena).to.be.above(0);\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cenyzlota/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cenyzlota",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Response_Data_Types_Validation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response data types are correct\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(json.currency).to.be.a(\"string\");\r",
+                  "    pm.expect(json.code).to.be.a(\"string\");\r",
+                  "    pm.expect(json.rates).to.be.an(\"array\");\r",
+                  "\r",
+                  "    json.rates.forEach(rate => {\r",
+                  "        pm.expect(rate.mid).to.be.a(\"number\");\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/chf/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "chf",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Table_A_Returns_Mid_Field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Table A responses contain mid field\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(json.rates[0]).to.have.property(\"mid\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_No_Null_Values_In_Response",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response contains no null values\", function () {\r",
+                  "    const json = pm.response.json();\r",
+                  "\r",
+                  "    json.rates.forEach(rate => {\r",
+                  "        Object.values(rate).forEach(value => {\r",
+                  "            pm.expect(value).to.not.eql(null);\r",
+                  "        });\r",
+                  "    });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/gbp/last/10/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "gbp",
+                "last",
+                "10",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06_Error_Handling_Global",
+      "item": [
+        {
+          "name": "GLOBAL_Response_Not_HTML",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response is not HTML\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+                  "    pm.expect(pm.response.text()).to.not.include(\"<!DOCTYPE html>\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invalid_endpoint_xyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invalid_endpoint_xyz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GLOBAL_Error_Response_Not_Empty",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Error response is not empty\", function () {\r",
+                  "    pm.expect(pm.response.text().length).to.be.greaterThan(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invalid_endpoint_xyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invalid_endpoint_xyz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GLOBAL_Invalid_Endpoint_404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invalid_endpoint_xyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invalid_endpoint_xyz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GLOBAL_Unsupported_Method_Handling",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Method not supported is handled safely\", function () {\r",
+                  "    pm.expect([400, 404, 405]).to.include(pm.response.code);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/exchangerates/rates/a/usd/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exchangerates",
+                "rates",
+                "a",
+                "usd",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GLOBAL_Response_Time_On_Error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Error response time is acceptable\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invalid_endpoint_xyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invalid_endpoint_xyz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GLOBAL_Error_Response_Structure_Consistency",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Error response is JSON or text, not HTML\", function () {\r",
+                  "    const text = pm.response.text().toLowerCase();\r",
+                  "\r",
+                  "    pm.expect(text).to.not.include(\"<html>\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invalid_endpoint_xyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invalid_endpoint_xyz"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              "pm.test(\"Response is not HTML error page\", function () {\r",
+              "    pm.expect(pm.response.text()).to.not.include(\"<html>\");\r",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
